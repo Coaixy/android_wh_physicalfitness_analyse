@@ -1,0 +1,15 @@
+package com.byazt.oeb;
+
+import com.bykv.vk.component.ttvideo.player.MediaPlayer;
+
+@com.byazt.od.st(st = {0, 1, MediaPlayer.MEDIA_PLAYER_OPTION_RTC_START_TIME, 75})
+/* loaded from: /Users/coaixy/Documents/sport_world/dd3616ec50742b94cfb89a9e990788ed/classes3.dex */
+public class mi {
+    public static long ix;
+    public static long l;
+    public static boolean st;
+
+    public static void st(boolean z) {
+        st = z;
+    }
+}

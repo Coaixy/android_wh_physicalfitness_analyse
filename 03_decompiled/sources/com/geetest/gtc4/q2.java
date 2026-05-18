@@ -1,0 +1,103 @@
+package com.geetest.gtc4;
+
+import java.util.Arrays;
+import okio.Utf8;
+
+/* loaded from: /Users/coaixy/Documents/sport_world/dd3616ec50742b94cfb89a9e990788ed/classes4.dex */
+public final class q2 extends w {
+
+    /* renamed from: a, reason: collision with root package name */
+    public final byte[] f4504a;
+
+    public q2(byte[] bArr) {
+        this.f4504a = bArr;
+    }
+
+    @Override // com.geetest.gtc4.w
+    public final boolean a(w wVar) {
+        if (wVar instanceof q2) {
+            return Arrays.equals(this.f4504a, ((q2) wVar).f4504a);
+        }
+        return false;
+    }
+
+    @Override // com.geetest.gtc4.w
+    public final boolean f() {
+        return false;
+    }
+
+    @Override // com.geetest.gtc4.w
+    public final int hashCode() {
+        return o0.b(this.f4504a);
+    }
+
+    public final String toString() {
+        byte[] bArr = this.f4504a;
+        int i = n7.f4490a;
+        int length = bArr.length;
+        char[] cArr = new char[length];
+        short[] sArr = q7.f4505a;
+        int length2 = bArr.length;
+        int i2 = 0;
+        int i3 = 0;
+        loop0: while (i2 < length2) {
+            int i4 = i2 + 1;
+            byte b = bArr[i2];
+            if (b < 0) {
+                short s = q7.f4505a[b & Byte.MAX_VALUE];
+                int i5 = s >>> 8;
+                byte b2 = (byte) s;
+                while (true) {
+                    if (b2 >= 0) {
+                        if (i4 >= length2) {
+                            break loop0;
+                        }
+                        int i6 = i4 + 1;
+                        byte b3 = bArr[i4];
+                        i5 = (i5 << 6) | (b3 & Utf8.REPLACEMENT_BYTE);
+                        b2 = q7.b[b2 + ((b3 & 255) >>> 4)];
+                        i4 = i6;
+                    } else if (b2 != -2) {
+                        if (i5 <= 65535) {
+                            if (i3 < length) {
+                                cArr[i3] = (char) i5;
+                                i3++;
+                                i2 = i4;
+                            }
+                        } else if (i3 < length - 1) {
+                            int i7 = i3 + 1;
+                            cArr[i3] = (char) ((i5 >>> 10) + Utf8.HIGH_SURROGATE_HEADER);
+                            i3 += 2;
+                            cArr[i7] = (char) ((i5 & 1023) | 56320);
+                            i2 = i4;
+                        }
+                    }
+                }
+                i3 = -1;
+                break;
+            }
+            if (i3 >= length) {
+                i3 = -1;
+                break;
+            }
+            cArr[i3] = (char) b;
+            i2 = i4;
+            i3++;
+        }
+        if (i3 >= 0) {
+            return new String(cArr, 0, i3);
+        }
+        throw new IllegalArgumentException("Invalid UTF-8 input");
+    }
+
+    @Override // com.geetest.gtc4.w
+    public final int a(boolean z) {
+        int length = this.f4504a.length;
+        return d.a(length, z ? 1 : 0, length);
+    }
+
+    @Override // com.geetest.gtc4.w
+    public final void a(u uVar, boolean z) {
+        uVar.a(z, 12, this.f4504a);
+    }
+}

@@ -1,0 +1,28 @@
+package io.reactivex.internal.operators.completable;
+
+import io.reactivex.Completable;
+import io.reactivex.CompletableObserver;
+import io.reactivex.CompletableSource;
+import io.reactivex.exceptions.Exceptions;
+import io.reactivex.internal.disposables.EmptyDisposable;
+import io.reactivex.internal.functions.ObjectHelper;
+import java.util.concurrent.Callable;
+
+/* loaded from: /Users/coaixy/Documents/sport_world/dd3616ec50742b94cfb89a9e990788ed/classes9.dex */
+public final class CompletableDefer extends Completable {
+    final Callable<? extends CompletableSource> completableSupplier;
+
+    public CompletableDefer(Callable<? extends CompletableSource> callable) {
+        this.completableSupplier = callable;
+    }
+
+    @Override // io.reactivex.Completable
+    public void subscribeActual(CompletableObserver completableObserver) {
+        try {
+            ((CompletableSource) ObjectHelper.requireNonNull(this.completableSupplier.call(), "The completableSupplier returned a null CompletableSource")).subscribe(completableObserver);
+        } catch (Throwable th) {
+            Exceptions.throwIfFatal(th);
+            EmptyDisposable.error(th, completableObserver);
+        }
+    }
+}

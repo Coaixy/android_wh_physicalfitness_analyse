@@ -1,0 +1,16 @@
+package com.miui.zeus.mimo.sdk;
+
+import android.content.Context;
+import androidx.annotation.NonNull;
+
+/* loaded from: /Users/coaixy/Documents/sport_world/dd3616ec50742b94cfb89a9e990788ed/classes6.dex */
+public class l0 extends i0 {
+    public l0(@NonNull Context context) {
+        super(context);
+    }
+
+    @Override // com.miui.zeus.mimo.sdk.i0
+    public int getLayoutId() {
+        return a0.N;
+    }
+}

@@ -1,0 +1,81 @@
+package com.zjwh.android_wh_physicalfitness.databinding;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.viewbinding.ViewBinding;
+import androidx.viewbinding.ViewBindings;
+import com.zjwh.android_wh_physicalfitness.R;
+
+/* loaded from: /Users/coaixy/Documents/sport_world/dd3616ec50742b94cfb89a9e990788ed/classes7.dex */
+public final class ItemTrainingItemBinding implements ViewBinding {
+
+    @NonNull
+    private final ConstraintLayout rootView;
+
+    @NonNull
+    public final TextView tvDuration;
+
+    @NonNull
+    public final TextView tvImageCount;
+
+    @NonNull
+    public final TextView tvStatus;
+
+    @NonNull
+    public final TextView tvTime;
+
+    private ItemTrainingItemBinding(@NonNull ConstraintLayout rootView, @NonNull TextView tvDuration, @NonNull TextView tvImageCount, @NonNull TextView tvStatus, @NonNull TextView tvTime) {
+        this.rootView = rootView;
+        this.tvDuration = tvDuration;
+        this.tvImageCount = tvImageCount;
+        this.tvStatus = tvStatus;
+        this.tvTime = tvTime;
+    }
+
+    @NonNull
+    public static ItemTrainingItemBinding bind(@NonNull View rootView) {
+        int i = R.id.tvDuration;
+        TextView textView = (TextView) ViewBindings.findChildViewById(rootView, i);
+        if (textView != null) {
+            i = R.id.tvImageCount;
+            TextView textView2 = (TextView) ViewBindings.findChildViewById(rootView, i);
+            if (textView2 != null) {
+                i = R.id.tvStatus;
+                TextView textView3 = (TextView) ViewBindings.findChildViewById(rootView, i);
+                if (textView3 != null) {
+                    i = R.id.tvTime;
+                    TextView textView4 = (TextView) ViewBindings.findChildViewById(rootView, i);
+                    if (textView4 != null) {
+                        return new ItemTrainingItemBinding((ConstraintLayout) rootView, textView, textView2, textView3, textView4);
+                    }
+                }
+            }
+        }
+        throw new NullPointerException("Missing required view with ID: ".concat(rootView.getResources().getResourceName(i)));
+    }
+
+    @NonNull
+    public static ItemTrainingItemBinding inflate(@NonNull LayoutInflater inflater) {
+        return inflate(inflater, null, false);
+    }
+
+    @NonNull
+    public static ItemTrainingItemBinding inflate(@NonNull LayoutInflater inflater, @Nullable ViewGroup parent, boolean attachToParent) {
+        View inflate = inflater.inflate(R.layout.item_training_item, parent, false);
+        if (attachToParent) {
+            parent.addView(inflate);
+        }
+        return bind(inflate);
+    }
+
+    @Override // androidx.viewbinding.ViewBinding
+    @NonNull
+    public ConstraintLayout getRoot() {
+        return this.rootView;
+    }
+}

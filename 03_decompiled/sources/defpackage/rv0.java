@@ -1,0 +1,14 @@
+package defpackage;
+
+import android.view.View;
+import com.zjwh.android_wh_physicalfitness.mvi.me.SportSettingActivity;
+
+/* loaded from: /Users/coaixy/Documents/sport_world/dd3616ec50742b94cfb89a9e990788ed/classes8.dex */
+public final /* synthetic */ class rv0 implements View.OnClickListener {
+    public final /* synthetic */ SportSettingActivity OooO00o;
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        SportSettingActivity.initView$lambda$2(this.OooO00o, view);
+    }
+}

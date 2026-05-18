@@ -1,0 +1,22 @@
+# --- 大型二进制文件 ---
+*.apk
+*.dex
+*.so
+*.zip
+*.gpr
+*.rep
+
+# --- macOS ---
+.DS_Store
+
+# --- 解包产物 (可从 APK 重建) ---
+00_original/
+01_unpacked/
+02_decrypted_dex/
+
+# --- Native 分析项目 (Ghidra) ---
+04_native_analysis/ghidra_project/
+
+# --- IDE ---
+.idea/
+*.iml

@@ -1,0 +1,8 @@
+package com.bytedance.sdk.openadsdk;
+
+/* loaded from: /Users/coaixy/Documents/sport_world/dd3616ec50742b94cfb89a9e990788ed/classes3.dex */
+public enum TTAdLoadType {
+    UNKNOWN,
+    PRELOAD,
+    LOAD
+}

@@ -1,0 +1,27 @@
+package com.byazt.rm;
+
+import android.util.SparseArray;
+import com.bykv.vk.component.ttvideo.player.MediaPlayer;
+import com.bytedance.sdk.openadsdk.TTAdNative;
+import com.bytedance.sdk.openadsdk.mediation.IMediationNativeTokenInfo;
+import java.util.function.Function;
+
+@com.byazt.od.st(st = {0, 1, MediaPlayer.MEDIA_PLAYER_OPTION_RTC_INITED_TIME, 18})
+/* loaded from: /Users/coaixy/Documents/sport_world/dd3616ec50742b94cfb89a9e990788ed/classes3.dex */
+public class l implements IMediationNativeTokenInfo {
+    private final Function<SparseArray<Object>, Object> st;
+
+    public l(Function<SparseArray<Object>, Object> function) {
+        this.st = function == null ? com.byazt.n.l.l : function;
+    }
+
+    @Override // com.bytedance.sdk.openadsdk.mediation.IMediationNativeTokenInfo
+    public void loadNativeAdByAdm(String str, TTAdNative.FeedAdListener feedAdListener) {
+        SparseArray<Object> sparseArray = new SparseArray<>();
+        sparseArray.put(0, str);
+        sparseArray.put(1, new com.byazt.vb.ix(feedAdListener));
+        sparseArray.put(-99999987, 270028);
+        sparseArray.put(-99999985, Void.class);
+        this.st.apply(sparseArray);
+    }
+}

@@ -1,0 +1,66 @@
+package com.zjwh.android_wh_physicalfitness.databinding;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.viewbinding.ViewBinding;
+import androidx.viewbinding.ViewBindings;
+import com.zjwh.android_wh_physicalfitness.R;
+
+/* loaded from: /Users/coaixy/Documents/sport_world/dd3616ec50742b94cfb89a9e990788ed/classes7.dex */
+public final class HomeNavigationItemBinding implements ViewBinding {
+
+    @NonNull
+    public final ImageView ivHomeNavigationIcon;
+
+    @NonNull
+    private final LinearLayout rootView;
+
+    @NonNull
+    public final TextView tvHomeNavigationTitle;
+
+    private HomeNavigationItemBinding(@NonNull LinearLayout rootView, @NonNull ImageView ivHomeNavigationIcon, @NonNull TextView tvHomeNavigationTitle) {
+        this.rootView = rootView;
+        this.ivHomeNavigationIcon = ivHomeNavigationIcon;
+        this.tvHomeNavigationTitle = tvHomeNavigationTitle;
+    }
+
+    @NonNull
+    public static HomeNavigationItemBinding bind(@NonNull View rootView) {
+        int i = R.id.iv_home_navigation_icon;
+        ImageView imageView = (ImageView) ViewBindings.findChildViewById(rootView, i);
+        if (imageView != null) {
+            i = R.id.tv_home_navigation_title;
+            TextView textView = (TextView) ViewBindings.findChildViewById(rootView, i);
+            if (textView != null) {
+                return new HomeNavigationItemBinding((LinearLayout) rootView, imageView, textView);
+            }
+        }
+        throw new NullPointerException("Missing required view with ID: ".concat(rootView.getResources().getResourceName(i)));
+    }
+
+    @NonNull
+    public static HomeNavigationItemBinding inflate(@NonNull LayoutInflater inflater) {
+        return inflate(inflater, null, false);
+    }
+
+    @NonNull
+    public static HomeNavigationItemBinding inflate(@NonNull LayoutInflater inflater, @Nullable ViewGroup parent, boolean attachToParent) {
+        View inflate = inflater.inflate(R.layout.home_navigation_item, parent, false);
+        if (attachToParent) {
+            parent.addView(inflate);
+        }
+        return bind(inflate);
+    }
+
+    @Override // androidx.viewbinding.ViewBinding
+    @NonNull
+    public LinearLayout getRoot() {
+        return this.rootView;
+    }
+}

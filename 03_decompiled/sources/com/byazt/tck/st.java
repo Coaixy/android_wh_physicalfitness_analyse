@@ -1,0 +1,36 @@
+package com.byazt.tck;
+
+import android.util.SparseArray;
+import com.bykv.vk.openvk.api.proto.ValueSet;
+import com.bytedance.sdk.openadsdk.CSJAdError;
+import java.util.function.Function;
+
+@com.byazt.od.st(st = {0, 1, 2137, 16})
+/* loaded from: /Users/coaixy/Documents/sport_world/dd3616ec50742b94cfb89a9e990788ed/classes3.dex */
+public class st extends CSJAdError {
+    public ValueSet ix;
+    public final Function<SparseArray<Object>, Object> st;
+
+    public st(Function<SparseArray<Object>, Object> function) {
+        this.ix = com.byazt.n.l.st;
+        function = function == null ? com.byazt.n.l.l : function;
+        this.st = function;
+        SparseArray<Object> sparseArray = new SparseArray<>();
+        sparseArray.put(-99999987, -99999986);
+        sparseArray.put(-99999985, SparseArray.class);
+        Object apply = function.apply(sparseArray);
+        if (apply instanceof SparseArray) {
+            this.ix = com.byazt.n.l.st((SparseArray<Object>) apply).ix();
+        }
+    }
+
+    @Override // com.bytedance.sdk.openadsdk.CSJAdError
+    public int getCode() {
+        return this.ix.intValue(263001);
+    }
+
+    @Override // com.bytedance.sdk.openadsdk.CSJAdError
+    public String getMsg() {
+        return this.ix.stringValue(263002);
+    }
+}
